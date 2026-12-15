@@ -7,25 +7,16 @@ function App() {
   const [counter, setCounter] = useState(10);
   const [text, setText] = useState("");
 
-  // const handleCountDown = () => {
-  //   setInterval(() => {
-  //     setCount(count => count - 1);
-  //   }, 1000);
+  useEffect(() => {
+    if (counter <= 0) return;
+    const timer = setTimeout(() => setCounter(counter - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [counter]);
 
   useEffect(() => {
-    // const timer =  setInterval(() => counter > 0 && setCounter(counter - 1), 1000);
-    // return () => clearInterval(timer);
-
-    // with setTimeOut no need to handle for interval clear at unmount
-    setTimeout(() => {
-      counter > 0 && setCounter(counter - 1);
-    }, 1000);
-    const timeoutId = setTimeout(() => {
-      console.log(text);
-      //some function here
-    }, 500);
-    return () => clearTimeout(timeoutId);
-  }, [text, counter]);
+    const timer = setTimeout(() => console.log(text), 500);
+    return () => clearTimeout(timer);
+  }, [text]);
 
   const handleDebounce = (e: React.ChangeEvent<HTMLInputElement>) => {
     setText(e.target.value);
